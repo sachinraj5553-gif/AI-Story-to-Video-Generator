@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Story to Video Generator</title>
+<style>
+body {
+  background: #10131c;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+.container {
+  max-width: 750px;
+  margin: auto;
+}
+h1 { color: #8b7cff; }
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #202536;
+  color: white;
+  box-sizing: border-box;
+}
+button {
+  background: #7657ff;
+  color: white;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+}
+.scene {
+  background: #202536;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🎬 AI Story to Video Generator</h1>
+<p>Transform your stories into cinematic video scenes.</p>
+
+<textarea id="story" rows="7"
+placeholder="Enter your story here..."></textarea>
+
+<label>Video Style</label>
+<select id="style">
+<option>Cinematic Realistic</option>
+<option>2D Animation</option>
+<option>3D Animation</option>
+<option>Horror Cinematic</option>
+<option>Cartoon</option>
+</select>
+
+<br>
+<button onclick="generate()">Generate Scenes</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+function generate() {
+  const story = document.getElementById("story").value.trim();
+  const style = document.getElementById("style").value;
+  const output = document.getElementById("output");
+
+  if (!story) {
+    alert("Please enter your story first!");
+    return;
+  }
+
+  const sentences = story.match(/[^.!?]+[.!?]+|[^.!?]+$/g)
+    || [story];
+
+  output.innerHTML = "<h2>Generated Scenes</h2>";
+
+  sentences.forEach((sentence, index) => {
+    const prompt = `Scene ${index + 1}: ${sentence.trim()}. 
+Visual style: ${style}. 
+Create a cinematic composition with expressive characters,
+consistent character appearance, detailed environment,
+smooth camera movement and professional lighting.`;
+
+    const box = document.createElement("div");
+    box.className = "scene";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Scene " + (index + 1);
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = prompt;
+
+    const copy = document.createElement("button");
+    copy.textContent = "Copy Prompt";
+    copy.onclick = () => {
+      navigator.clipboard.writeText(prompt)
+        .then(() => alert("Prompt copied!"));
+    };
+
+    box.append(heading, paragraph, copy);
+    output.appendChild(box);
+  });
+}
+</script>
+</body>
+</html>
